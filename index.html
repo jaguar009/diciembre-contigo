@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171117">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Veinticuatro cartas para un diciembre a la luz de la luna.">
+  <title>Diciembre contigo · Calendario de adviento</title>
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="signature" href="#inicio">
+      <span class="signature-mark" aria-hidden="true">✦</span>
+      <span>Cartas de diciembre</span>
+    </a>
+    <div class="masthead-actions">
+      <a id="nav-calendar" class="quiet-link" href="#calendario" hidden>Calendario</a>
+      <button id="music" class="music-button" type="button" aria-pressed="false" hidden>
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="music-label">Música</span>
+      </button>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero is-locked" aria-labelledby="hero-title">
+      <div class="landscape" aria-hidden="true"></div>
+      <div class="snow" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span aria-hidden="true">✧</span> Adviento 2026</p>
+        <h1 id="hero-title">Diciembre <em>contigo.</em></h1>
+        <p id="intro" class="intro" hidden>Un calendario de adviento a la luz de la luna.</p>
+        <div class="lock-panel" id="lock-panel" data-lock="closed">
+          <div class="lock-art" aria-hidden="true">
+            <div class="lock-halo"></div>
+            <div class="lock-shackle"></div>
+            <div class="lock-case">
+              <span class="lock-ornament">✦</span>
+              <span class="lock-keyhole"></span>
+            </div>
+            <i class="lock-spark"></i><i class="lock-spark"></i><i class="lock-spark"></i>
+          </div>
+          <form id="unlock-form" class="unlock-form">
+            <p class="eyebrow">El candado de diciembre</p>
+            <label for="anniversary" id="date-hint">Pista: el día en que empezamos a estar.</label>
+            <div class="lock-input-row">
+              <input id="anniversary" inputmode="numeric" type="text" maxlength="10"
+                name="anniversary" placeholder="DD / MM / AAAA" spellcheck="false"
+                autocomplete="off" aria-describedby="access-status" required>
+              <button type="submit" id="unlock-button" class="primary" disabled>Abrir candado</button>
+            </div>
+            <p id="access-status" class="access-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <button id="open-envelope" type="button" class="primary" hidden>
+          <span class="mini-envelope" aria-hidden="true"></span>
+          Abrir el sobre
+        </button>
+      </div>
+      <div class="hero-bottom" aria-hidden="true">
+        <span>01 — 24 DIC</span><i></i><span>✦</span>
+      </div>
+    </section>
+    <section id="calendario" class="calendar" aria-labelledby="calendar-title" hidden>
+      <div class="calendar-heading">
+        <div>
+          <p class="eyebrow">01—24 · Diciembre</p>
+          <h2 id="calendar-title" tabindex="-1">El calendario</h2>
+        </div>
+        <div class="calendar-status">
+          <p id="progress-text" role="status"></p>
+          <div class="progress-track" aria-hidden="true"><div id="progress-fill"></div></div>
+        </div>
+      </div>
+      <div id="chapters" class="chapters"></div>
+    </section>
+  </main>
+  <footer id="footer" hidden>
+    <span aria-hidden="true">✦</span>
+    <p>Si llegaste hasta aquí, te mando otro muak.</p>
+    <span id="footer-signature"></span>
+  </footer>
+
+  <dialog id="envelope" class="envelope-dialog" aria-labelledby="envelope-title">
+    <form method="dialog" class="dialog-dismiss">
+      <button class="close-button" aria-label="Cerrar el sobre">×</button>
+    </form>
+    <div class="paper-envelope">
+      <div class="fold" aria-hidden="true"></div>
+      <div class="envelope-note">
+        <p class="eyebrow">De mi parte</p>
+        <h2 id="envelope-title">Para ti</h2>
+        <p id="envelope-signature"></p>
+      </div>
+      <span class="wax" aria-hidden="true">✦</span>
+    </div>
+    <button id="enter-calendar" type="button" class="primary">Ir al calendario <span aria-hidden="true">↓</span></button>
+  </dialog>
+
+  <dialog id="letter" class="letter-dialog" aria-labelledby="letter-title">
+    <article class="letter-paper">
+      <header class="letter-top">
+        <p id="letter-date" class="eyebrow"></p>
+        <form method="dialog">
+          <button class="close-button" aria-label="Cerrar la carta">×</button>
+        </form>
+      </header>
+      <span id="letter-motif" class="letter-motif" aria-hidden="true"></span>
+      <h2 id="letter-title"></h2>
+      <p id="letter-greeting" class="letter-greeting"></p>
+      <div id="letter-body" class="letter-body"></div>
+      <p id="letter-signature" class="letter-signature"></p>
+      <section class="surprise" aria-labelledby="surprise-title">
+        <p class="eyebrow">Dentro del sobre</p>
+        <h3 id="surprise-title"></h3>
+        <div id="surprise-actions" class="surprise-actions"></div>
+        <div id="surprise-result" class="surprise-result" role="status"></div>
+      </section>
+      <section class="coupon" aria-labelledby="coupon-title">
+        <h3 id="coupon-title" class="eyebrow">Vale para otro día</h3>
+        <p id="coupon-text"></p>
+        <button id="save-coupon" class="paper-button" type="button" aria-pressed="false">Guardar el vale</button>
+      </section>
+      <nav class="letter-nav" aria-label="Cambiar de carta">
+        <button id="previous-letter" class="paper-button" type="button">‹ Anterior</button>
+        <button id="next-letter" class="paper-button" type="button">Siguiente ›</button>
+      </nav>
+    </article>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <audio id="soundtrack" preload="none" loop></audio>
+</body>
+</html>
