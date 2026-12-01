@@ -83,17 +83,20 @@ h1 em { display: block; margin-top: 0.12em; color: #f0c38f; font-weight: 400; }
 .lock-panel .eyebrow { margin: 0; font-size: 0.64rem; letter-spacing: 0.17em; }
 .unlock-form label { color: #f2dfc8; font: 1rem/1.35 var(--body); }
 .lock-input-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.lock-input-row input {
+.lock-input-row input, .link-recovery input {
   min-width: 0; flex: 1 1 125px; width: 100%; max-width: 200px; min-height: 43px; padding: 7px 9px;
   border: 1px solid #c0936d94; border-radius: 3px; background: #120d14; color: #fff0d5;
   caret-color: var(--gold); font: 600 1rem/1.1 var(--label); letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
 }
+.link-recovery { display: grid; gap: 4px; }
+.link-recovery label { font: 0.76rem/1.4 var(--label); color: #d9bcad; }
+.link-recovery input { max-width: none; }
 .lock-input-row input::placeholder { color: #c4a790; letter-spacing: 0.03em; font-weight: 400; }
 .lock-input-row input:focus-visible { outline: 2px solid #e7ac56; outline-offset: 1px; }
 .lock-input-row .primary { min-height: 43px; padding: 8px 10px; font-size: 0.76rem; white-space: nowrap; }
 .lock-input-row .primary:disabled { opacity: 0.66; cursor: default; transform: none; }
 .lock-panel .access-status { min-height: 1.4em; font-size: 0.76rem; line-height: 1.35; }
-.lock-art { position: relative; width: 110px; height: 128px; margin-inline: auto; perspective: 360px; }
+.lock-art { position: relative; width: 110px; height: 128px; margin-inline: auto; perspective: 360px; pointer-events: none; }
 .lock-halo { position: absolute; inset: -15% -17%; opacity: 0.8; background: radial-gradient(ellipse, #ebb36f41 0%, #efae6630 19%, transparent 67%); }
 .lock-shackle {
   position: absolute; left: 26px; top: 11px; width: 59px; height: 65px;

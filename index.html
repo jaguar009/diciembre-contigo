@@ -8,8 +8,8 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Veinticuatro cartas para un diciembre a la luz de la luna.">
   <title>Diciembre contigo · Calendario de adviento</title>
-  <link rel="stylesheet" href="./app.css?v=2">
-  <script src="./app.js?v=2" type="module"></script>
+  <link rel="stylesheet" href="./app.css?v=3">
+  <script src="./app.js?v=3" type="module"></script>
 </head>
 <body>
   <header class="masthead">
@@ -47,12 +47,18 @@
             <p class="eyebrow">El candado de diciembre</p>
             <label for="anniversary" id="date-hint">Pista: el día en que empezamos a estar.</label>
             <div class="lock-input-row">
-              <input id="anniversary" inputmode="numeric" type="text" maxlength="10"
-                name="anniversary" placeholder="DD / MM / AAAA" spellcheck="false"
-                autocomplete="off" aria-describedby="access-status" required>
+              <input id="anniversary" inputmode="numeric" type="text" maxlength="24"
+                placeholder="DD/MM/AAAA" spellcheck="false" enterkeyhint="go"
+                autocomplete="off" aria-describedby="date-hint access-status" required>
               <button type="submit" id="unlock-button" class="primary" disabled>Abrir candado</button>
             </div>
             <p id="access-status" class="access-status" role="status" aria-live="polite"></p>
+            <div id="link-recovery" class="link-recovery" hidden>
+              <label for="gift-link">Pega el enlace completo del regalo</label>
+              <input id="gift-link" type="text" inputmode="url" autocomplete="off"
+                autocapitalize="none" spellcheck="false" placeholder="https://…">
+            </div>
+            <noscript>Abre el enlace en Chrome o Safari para usar el candado.</noscript>
           </form>
         </div>
         <button id="open-envelope" type="button" class="primary" hidden>

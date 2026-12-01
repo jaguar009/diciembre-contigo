@@ -240,16 +240,37 @@ function lockDelay(time) {
   return new Promise((resolve) => setTimeout(resolve, reduceMotion ? 40 : time));
 }
 
+function validToken(token) {
+  return /^[A-Za-z0-9_-]{43}$/.test(token ?? "");
+}
+
+function tokenFromPastedLink(value) {
+  try {
+    const pasted = new URL(value.trim());
+    const page = new URL(location.href);
+    if (pasted.origin === page.origin && pasted.pathname === page.pathname) {
+      const token = new URLSearchParams(pasted.hash.slice(1)).get("k");
+      if (validToken(token)) return token;
+    }
+  } catch {
+    // El contenido pegado se interpreta localmente.
+  }
+}
+
 function bindLock(packet) {
   const panel = find("lock-panel");
   const form = find("unlock-form");
   const input = find("anniversary");
   const button = find("unlock-button");
   const status = find("access-status");
+  const recovery = find("link-recovery");
+  const pastedLink = find("gift-link");
+  recovery.hidden = validToken(linkToken);
+  if (!recovery.hidden) {
+    status.textContent = "El enlace llegó incompleto. Puedes pegarlo abajo y escribir la fecha.";
+  }
   button.disabled = false;
   input.addEventListener("input", () => {
-    const parts = input.value.replace(/\D/g, "").slice(0, 8).match(/^(.{0,2})(.{0,2})(.{0,4})$/);
-    input.value = parts.slice(1).filter(Boolean).join("/");
     input.removeAttribute("aria-invalid");
     if (panel.dataset.lock === "wrong") {
       panel.dataset.lock = "closed";
@@ -270,6 +291,12 @@ function bindLock(packet) {
       input.focus();
       return;
     }
+    const token = validToken(linkToken) ? linkToken : tokenFromPastedLink(pastedLink.value);
+    if (!token) {
+      status.textContent = "Copia el enlace del mensaje original y pégalo completo para abrir el candado.";
+      pastedLink.focus();
+      return;
+    }
 
     panel.dataset.lock = "turning";
     status.textContent = "Girando la cerradura…";
@@ -278,7 +305,7 @@ function bindLock(packet) {
     playLockSound("turn");
 
     try {
-      [bundle] = await Promise.all([unlockGift(packet, linkToken, date), lockDelay(510)]);
+      [bundle] = await Promise.all([unlockGift(packet, token, date), lockDelay(510)]);
       if (!bundle) {
         panel.dataset.lock = "wrong";
         input.setAttribute("aria-invalid", "true");
@@ -288,6 +315,7 @@ function bindLock(packet) {
         return;
       }
       input.value = "";
+      pastedLink.value = "";
       panel.dataset.lock = "open";
       status.textContent = "Candado abierto. Este regalo es para ti.";
       playLockSound("open");
@@ -318,13 +346,12 @@ try {
   bundle = await restoreGift(packet);
   if (bundle) {
     enableGift();
-  } else if (linkToken && /^[A-Za-z0-9_-]{43}$/.test(linkToken)) {
+  } else if (globalThis.crypto?.subtle) {
     bindLock(packet);
   } else {
-    find("anniversary").disabled = true;
-    find("access-status").textContent = "Para abrir el candado, usa el enlace completo del regalo.";
+    find("access-status").textContent = "Para abrir el candado, copia el enlace completo y ábrelo en Chrome o Safari.";
   }
 } catch {
-  find("access-status").textContent = "No pudimos abrir el sobre. Vuelve a abrir el enlace completo en el navegador.";
+  find("access-status").textContent = "No se pudo cargar el regalo. Recarga la página o abre el enlace completo en Chrome o Safari.";
 }
 
