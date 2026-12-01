@@ -241,8 +241,9 @@ body:has(dialog[open]) { overflow: hidden; }
 .surprise-actions button:is(:hover, [aria-pressed="true"]) { background: #ead0a0; color: #3a2436; }
 .surprise-result { white-space: pre-line; font-style: italic; }
 .surprise-result:not(:empty) { border-top: 1px dashed #dbb98c80; padding-top: 8px; margin-top: 10px; }
-.coupon { padding: 12px 0; margin-top: 17px; border-block: 1px dashed #8c5f5d8b; }
-.coupon p { margin: 5px 0 9px; }
+.letter-detail { margin: 16px 0 0; padding: 11px 14px 14px; border-block: 1px solid #8c5f5d50; text-align: center; }
+.detail-star { display: block; margin-bottom: 4px; color: #85465a; font: 1rem/1 var(--display); }
+.letter-detail p { margin: 6px auto 0; max-width: 38ch; white-space: pre-line; font: italic 1.05rem/1.55 var(--body); }
 .paper-button { min-height: 42px; border: 1px solid #8a5663; background: transparent; color: #5f2c40; padding: 6px 10px; font: 0.82rem var(--label); }
 .paper-button:hover, .paper-button[aria-pressed="true"] { color: #fff1dc; background: #73374d; }
 .paper-button:disabled { opacity: 0.39; cursor: default; }

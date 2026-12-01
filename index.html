@@ -8,8 +8,8 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Veinticuatro cartas para un diciembre a la luz de la luna.">
   <title>Diciembre contigo · Calendario de adviento</title>
-  <link rel="stylesheet" href="./app.css">
-  <script src="./app.js" type="module"></script>
+  <link rel="stylesheet" href="./app.css?v=2">
+  <script src="./app.js?v=2" type="module"></script>
 </head>
 <body>
   <header class="masthead">
@@ -119,10 +119,10 @@
         <div id="surprise-actions" class="surprise-actions"></div>
         <div id="surprise-result" class="surprise-result" role="status"></div>
       </section>
-      <section class="coupon" aria-labelledby="coupon-title">
-        <h3 id="coupon-title" class="eyebrow">Vale para otro día</h3>
-        <p id="coupon-text"></p>
-        <button id="save-coupon" class="paper-button" type="button" aria-pressed="false">Guardar el vale</button>
+      <section class="letter-detail" aria-labelledby="detail-title">
+        <span class="detail-star" aria-hidden="true">✧</span>
+        <h3 id="detail-title" class="eyebrow"></h3>
+        <p id="detail-text"></p>
       </section>
       <nav class="letter-nav" aria-label="Cambiar de carta">
         <button id="previous-letter" class="paper-button" type="button">‹ Anterior</button>

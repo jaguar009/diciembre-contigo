@@ -1,4 +1,4 @@
-import { getGiftPacket, restoreGift, unlockGift } from "./gift-access.js";
+import { getGiftPacket, restoreGift, unlockGift } from "./gift-access.js?v=2";
 import { playLockSound, prepareLockAudio } from "./lock-sounds.js";
 
 const find = (id) => document.getElementById(id);
@@ -22,7 +22,6 @@ const storageName = "diciembre-contigo-2026";
 const doors = new Map();
 let bundle;
 let opened = new Set();
-let saved = new Set();
 let activeDay;
 let lastTrigger;
 let toastTimer;
@@ -32,7 +31,6 @@ function readProgress() {
   try {
     const progress = JSON.parse(localStorage.getItem(storageName));
     if (Array.isArray(progress?.opened)) opened = new Set(progress.opened);
-    if (Array.isArray(progress?.saved)) saved = new Set(progress.saved);
   } catch {
     // El calendario también funciona con almacenamiento desactivado.
   }
@@ -41,7 +39,7 @@ function readProgress() {
 function saveProgress() {
   if (preview) return;
   try {
-    localStorage.setItem(storageName, JSON.stringify({ opened: [...opened], saved: [...saved] }));
+    localStorage.setItem(storageName, JSON.stringify({ opened: [...opened] }));
   } catch {
     // Se conserva el progreso mientras la página permanece abierta.
   }
@@ -165,13 +163,6 @@ function renderSurprise(card) {
   }));
 }
 
-function renderCoupon() {
-  const state = saved.has(activeDay);
-  const button = find("save-coupon");
-  button.textContent = state ? "Vale guardado" : "Guardar el vale";
-  button.setAttribute("aria-pressed", String(state));
-}
-
 function showLetter(day) {
   if (!availableOn(day)) return;
   const card = bundle.cards[day - 1];
@@ -185,10 +176,10 @@ function showLetter(day) {
   find("letter-greeting").textContent = card.saludo;
   find("letter-body").textContent = card.mensaje;
   find("letter-signature").textContent = bundle.from;
-  find("coupon-text").textContent = card.promesa;
+  find("detail-title").textContent = card.detalle.poema ? "Un poema para ti" : "Algo que me gusta de ti";
+  find("detail-text").textContent = card.detalle.texto;
   find("previous-letter").disabled = !availableOn(day - 1);
   find("next-letter").disabled = !availableOn(day + 1);
-  renderCoupon();
   renderSurprise(card);
   if (!letter.open) letter.showModal();
   letter.scrollTop = 0;
@@ -228,12 +219,6 @@ function enableGift() {
   });
   find("previous-letter").addEventListener("click", () => showLetter(activeDay - 1));
   find("next-letter").addEventListener("click", () => showLetter(activeDay + 1));
-  find("save-coupon").addEventListener("click", () => {
-    if (saved.has(activeDay)) saved.delete(activeDay);
-    else saved.add(activeDay);
-    saveProgress();
-    renderCoupon();
-  });
   letter.addEventListener("close", () => lastTrigger?.focus({ preventScroll: true }));
   find("music").addEventListener("click", async () => {
     try {
