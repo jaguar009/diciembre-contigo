@@ -1,4 +1,4 @@
-import { getGiftPacket, restoreGift, unlockGift } from "./gift-access.js?v=3";
+import { getGiftPacket, restoreGift, unlockGift } from "./gift-access.js?v=5";
 import { playLockSound, prepareLockAudio } from "./lock-sounds.js";
 
 const find = (id) => document.getElementById(id);
@@ -18,6 +18,7 @@ const motifs = { moon: "☾", spiral: "❧", heart: "♥", snowflake: "✻", bat
 const keyParams = new URLSearchParams(location.hash.slice(1));
 const preview = keyParams.get("vista") === "24";
 const linkToken = keyParams.get("k");
+const linkedDay = Number(new URLSearchParams(location.search).get("abrir"));
 const storageName = "diciembre-contigo-2026";
 const doors = new Map();
 let bundle;
@@ -191,6 +192,16 @@ function renderMusic() {
   find("music-label").textContent = music.paused ? "Música" : "Pausar";
 }
 
+function enterCalendar() {
+  opening.close();
+  find("calendario").hidden = false;
+  find("footer").hidden = false;
+  find("nav-calendar").hidden = false;
+  refreshCalendar();
+  find("calendar-title").focus({ preventScroll: true });
+  find("calendario").scrollIntoView({ block: "start" });
+}
+
 function enableGift() {
   readProgress();
   find("lock-panel").hidden = true;
@@ -208,15 +219,7 @@ function enableGift() {
   makeCalendar();
 
   find("open-envelope").addEventListener("click", () => opening.showModal());
-  find("enter-calendar").addEventListener("click", () => {
-    opening.close();
-    find("calendario").hidden = false;
-    find("footer").hidden = false;
-    find("nav-calendar").hidden = false;
-    refreshCalendar();
-    find("calendar-title").focus({ preventScroll: true });
-    find("calendario").scrollIntoView({ block: "start" });
-  });
+  find("enter-calendar").addEventListener("click", enterCalendar);
   find("previous-letter").addEventListener("click", () => showLetter(activeDay - 1));
   find("next-letter").addEventListener("click", () => showLetter(activeDay + 1));
   letter.addEventListener("close", () => lastTrigger?.focus({ preventScroll: true }));
@@ -233,6 +236,12 @@ function enableGift() {
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refreshCalendar();
   });
+
+  if (!Number.isInteger(linkedDay) || !availableOn(linkedDay)) return false;
+  enterCalendar();
+  lastTrigger = doors.get(linkedDay).button;
+  showLetter(linkedDay);
+  return true;
 }
 
 function lockDelay(time) {
@@ -320,8 +329,7 @@ function bindLock(packet) {
       status.textContent = "Candado abierto. Este regalo es para ti.";
       playLockSound("open");
       await lockDelay(1120);
-      enableGift();
-      opening.showModal();
+      if (!enableGift()) opening.showModal();
     } catch {
       panel.dataset.lock = "closed";
       status.textContent = "No pudimos abrir el candado. Inténtalo de nuevo.";

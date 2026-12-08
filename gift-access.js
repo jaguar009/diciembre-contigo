@@ -13,7 +13,9 @@ function encode64(bytes) {
 }
 
 export async function getGiftPacket() {
-  const response = await fetch("./assets/cartas.json", { cache: "no-cache", referrerPolicy: "no-referrer" });
+  const packetUrl = new URL("./assets/cartas.json", import.meta.url);
+  packetUrl.search = new URL(import.meta.url).search;
+  const response = await fetch(packetUrl, { cache: "no-store", referrerPolicy: "no-referrer" });
   if (!response.ok) throw new Error("No se encontró el sobre.");
   return response.json();
 }
