@@ -1,4 +1,4 @@
-import { getGiftPacket, restoreGift, unlockGift } from "./gift-access.js?v=5";
+import { getGiftPacket, restoreGift, unlockGift } from "./gift-access.js?v=6";
 import { playLockSound, prepareLockAudio } from "./lock-sounds.js";
 
 const find = (id) => document.getElementById(id);
